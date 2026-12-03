@@ -1,0 +1,191 @@
+'''
+Hugo Barberie
+Project 3: Turtle Graphics Scene Refactoring
+Improvements: Broke down the  draw_scene function into modular helper 
+functions (draw_ground, draw_sun, draw_house, draw_tree, draw_cloud) with 
+parameters to get rid of redundant code and make an enhanced multi-figure scene.
+'''
+
+# loads the Turtle graphics module, which is a built-in library in Python
+import turtle
+import math
+
+def setup_turtle():
+    """Initialize turtle with standard settings"""
+    t = turtle.Turtle()
+    t.speed(0)  # Fastest speed
+    screen = turtle.Screen()
+    screen.title("Turtle Graphics Assignment")
+    return t, screen
+
+
+def draw_rectangle(t, width, height, fill_color=None):
+    """Draw a rectangle with optional fill"""
+    if fill_color:
+        t.fillcolor(fill_color)
+        t.begin_fill()
+    for _ in range(2):
+        t.forward(width)
+        t.right(90)
+        t.forward(height)
+        t.right(90)
+    if fill_color:
+        t.end_fill()
+
+def draw_square(t, size, fill_color=None):
+    """Draw a square with optional fill"""
+    if fill_color:
+        t.fillcolor(fill_color)
+        t.begin_fill()
+    for _ in range(4):
+        t.forward(size)
+        t.right(90)
+    if fill_color:
+        t.end_fill()
+
+
+def draw_triangle(t, size, fill_color=None):
+    """Draw an equilateral triangle with optional fill"""
+    if fill_color:
+        t.fillcolor(fill_color)
+        t.begin_fill()
+    for _ in range(3):
+        t.forward(size)
+        t.left(120)
+    if fill_color:
+        t.end_fill()
+
+
+def draw_circle(t, radius, fill_color=None):
+    """Draw a circle with optional fill"""
+    if fill_color:
+        t.fillcolor(fill_color)
+        t.begin_fill()
+    t.circle(radius)
+    if fill_color:
+        t.end_fill()
+
+
+def draw_polygon(t, sides, size, fill_color=None):
+    """Draw a regular polygon with given number of sides"""
+    if fill_color:
+        t.fillcolor(fill_color)
+        t.begin_fill()
+    angle = 360 / sides
+    for _ in range(sides):
+        t.forward(size)
+        t.right(angle)
+    if fill_color:
+        t.end_fill()
+
+def draw_curve(t, length, curve_factor, segments=10, fill_color=None):
+    """
+    Draw a curved line using small line segments
+    
+    Parameters:
+    - t: turtle object
+    - length: total length of the curve
+    - curve_factor: positive for upward curve, negative for downward curve
+    - segments: number of segments (higher = smoother curve)
+    - fill_color: optional color to fill if creating a closed shape
+    """
+    if fill_color:
+        t.fillcolor(fill_color)
+        t.begin_fill()
+        
+    segment_length = length / segments
+    original_heading = t.heading()
+    
+    for i in range(segments):
+        angle = curve_factor * math.sin(math.pi * i / segments)
+        t.right(angle)
+        t.forward(segment_length)
+        t.left(angle)  
+    
+    t.setheading(original_heading)
+    
+    if fill_color:
+        t.end_fill()
+        
+def jump_to(t, x, y):
+    """Move turtle without drawing"""
+    t.penup()
+    t.goto(x, y)
+    t.pendown()
+
+
+# --- Refactored Helper Functions ---
+
+def draw_ground(t):
+    jump_to(t, -400, -100)
+    draw_rectangle(t, 800, 300, "forestgreen")
+
+def draw_sun(t, x=200, y=150, radius=40):
+    jump_to(t, x, y)
+    draw_circle(t, radius, "yellow")
+
+def draw_house(t, x=-100, y=0, size=100):
+    jump_to(t, x, y)
+    draw_square(t, size, "indianred")
+    jump_to(t, x, y)
+    draw_triangle(t, size, "darkorange")
+    jump_to(t, x + size * 0.4, y - size * 0.5)
+    draw_rectangle(t, size * 0.25, size * 0.5, "saddlebrown")
+
+def draw_tree(t, x=120, y=-30):
+    jump_to(t, x, y)
+    draw_rectangle(t, 25, 70, "saddlebrown")
+    jump_to(t, x + 12, y)
+    draw_circle(t, 35, "green")
+
+def draw_cloud(t, x, y):
+    jump_to(t, x, y)
+    draw_circle(t, 20, "white")
+    jump_to(t, x + 15, y + 10)
+    draw_circle(t, 25, "white")
+    jump_to(t, x + 35, y)
+    draw_circle(t, 20, "white")
+
+
+def draw_scene(t):
+    """Draws the original Project 2 scene using refactored functions"""
+    screen = t.getscreen()
+    screen.bgcolor("skyblue")
+    draw_ground(t)
+    draw_sun(t)
+    draw_house(t)
+    draw_tree(t)
+
+
+def draw_enhanced_scene(t):
+    """Draws the enhanced scene with multiple composite figures"""
+    screen = t.getscreen()
+    screen.bgcolor("skyblue")
+    draw_ground(t)
+    draw_sun(t, 220, 160, 45)
+    
+    draw_cloud(t, -250, 150)
+    draw_cloud(t, 50, 170)
+    
+    draw_house(t, -200, -10, 90)
+    draw_house(t, -100, 10, 110)
+    
+    draw_tree(t, 40, -30)
+    draw_tree(t, 140, -30)
+    draw_tree(t, 230, -30)
+
+
+# This is the main() function that starts off the execution
+def main():
+    t, screen = setup_turtle()
+    
+    # Change to draw_scene(t) to capture your Project 2 screenshot,
+    # or use draw_enhanced_scene(t) for your Project 3 enhanced screenshot.
+    draw_enhanced_scene(t)
+    
+    screen.mainloop()
+
+# if this script is executed, call the main() function
+if __name__ == "__main__":
+    main()
+    

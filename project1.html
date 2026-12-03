@@ -1,0 +1,131 @@
+import turtle
+
+
+# Set background color
+screen = turtle.Screen()
+sky_color = "skyblue" # Variable for background color
+screen.bgcolor(sky_color)
+
+# Create and configure the turtle
+t = turtle.Turtle()
+t.speed(8) # Speed up drawing (1-10)
+
+
+# Grass ground
+t.penup()
+t.goto(-400, -100) # Move to starting position for grass
+t.pendown()
+
+t.color("forestgreen")
+t.begin_fill()
+# Loop to draw grass rectangle
+for i in range(2): # Loop to create shape
+    t.forward(800)
+    t.right(90)
+    t.forward(300)
+    t.right(90)
+t.end_fill()
+
+# --- DRAW HOUSE ---
+# Element 2: House Body and Roof
+house_x = -150 # Variable for position
+house_y = -100
+house_size = 120 # Variable for size
+
+# Draw House Base (Square)
+t.penup()
+t.goto(house_x, house_y)
+t.setheading(0) # Ensure turtle points straight right
+t.pendown()
+
+t.color("peru") # House wall color
+t.begin_fill()
+for i in range(4): # Loop for square base
+    t.forward(house_size)
+    t.left(90)
+t.end_fill()
+
+# Draw House Roof (Triangle)
+t.color("darkred")
+t.begin_fill()
+t.goto(house_x, house_y + house_size)
+t.goto(house_x + (house_size / 2), house_y + house_size + 60)
+t.goto(house_x + house_size, house_y + house_size)
+t.goto(house_x, house_y + house_size)
+t.end_fill()
+
+# Draw Door
+t.penup()
+t.goto(house_x + 45, house_y)
+t.pendown()
+t.color("saddlebrown")
+t.begin_fill()
+for i in range(2):
+    t.forward(30)
+    t.left(90)
+    t.forward(55)
+    t.left(90)
+t.end_fill()
+
+
+# Drawing Sun
+sun_x = 200
+sun_y = 150
+sun_radius = 40
+
+# Center yellow sun circle
+t.penup()
+t.goto(sun_x, sun_y - sun_radius)
+t.setheading(0)
+t.pendown()
+t.color("gold")
+t.begin_fill()
+t.circle(sun_radius)
+t.end_fill()
+
+
+t.pensize(1)
+
+
+# Multiple Trees using a Loop
+tree_positions = 30 # Starting X position for trees
+leaf_color = "seagreen" # Matching shade of green for both trees
+
+for tree_count in range(2): # Loop to draw multiple objects
+    trunk_x = tree_positions + (tree_count * 130)
+    trunk_y = -100
+    
+    # Draw Straight Vertical Trunk
+    t.penup()
+    t.goto(trunk_x, trunk_y)
+    t.setheading(0) # Reset heading to face straight right
+    t.pendown()
+    t.color("sienna")
+    t.begin_fill()
+    for i in range(2): # Draws straight vertical rectangle
+        t.forward(25)
+        t.left(90)
+        t.forward(60)
+        t.left(90)
+    t.end_fill()
+    
+    # Draw Foliage
+    t.penup()
+    t.goto(trunk_x - 20, trunk_y + 60)
+    t.pendown()
+    t.color(leaf_color) # Same shade of green for all leaves
+    
+    #Conditional to change the tree top height slightly
+    if tree_count == 0:
+        tree_height = 80 # First tree leaves height
+    else:
+        tree_height = 95 # Second tree leaves height (slightly taller)
+        
+    t.begin_fill()
+    t.goto(trunk_x + 12.5, trunk_y + 60 + tree_height)
+    t.goto(trunk_x + 45, trunk_y + 60)
+    t.goto(trunk_x - 20, trunk_y + 60)
+    t.end_fill()
+
+
+turtle.done() # Keep window open 
